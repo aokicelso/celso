@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do Lixo ao Lucro - Renda Extra no Japão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gradient-start: #FF1B6D;
+            --gradient-mid: #FF8C42;
+            --gradient-end: #FFD93D;
+            --purple-accent: #6366F1;
+            --green-accent: #10B981;
+            --blue-accent: #3B82F6;
+            --light-bg: #F9FAFB;
+            --white: #ffffff;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER COM GRADIENTE ===== */
+        header {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
+            color: var(--white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.95;
+        }
+
+        .header-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-title .highlight {
+            color: var(--gradient-end);
+            font-style: italic;
+        }
+
+        .header-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            background-color: #20BA5A;
+        }
+
+        /* ===== SEÇÕES ===== */
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== MARKETPLACES ===== */
+        .marketplaces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .marketplace-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .marketplace-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .marketplace-header {
+            padding: 2rem;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marketplace-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .mercari-header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8C42 100%);
+        }
+
+        .furima-header {
+            background: linear-gradient(135deg, #FF1B6D 0%, #10B981 100%);
+        }
+
+        .marketplace-icon-large {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marketplace-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marketplace-tagline {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marketplace-content {
+            padding: 2rem;
+        }
+
+        .marketplace-description {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .marketplace-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .marketplace-features li {
+            padding: 0.6rem 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .marketplace-features li:before {
+            content: "✓";
+            font-weight: 800;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .mercari-header ~ .marketplace-content .marketplace-features li:before {
+            color: #FF6B6B;
+        }
+
+        .furima-header ~ .marketplace-content .marketplace-features li:before {
+            color: #10B981;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-content {
+            background: linear-gradient(135deg, rgba(255, 27, 109, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border-left: 5px solid var(--gradient-start);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-content strong {
+            color: var(--gradient-start);
+            font-weight: 700;
+        }
+
+        /* ===== PACOTES ===== */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .package-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--purple-accent);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .package-card.highlight {
+            border-top: 5px solid var(--green-accent);
+            transform: scale(1.03);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        .package-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            width: fit-content;
+            box-shadow: 0 2px 8px rgba(255, 27, 109, 0.3);
+        }
+
+        .package-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--green-accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .package-duration {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .package-features li {
+            padding: 0.6rem 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            font-weight: 500;
+        }
+
+        .package-features li:before {
+            content: "✓";
+            color: var(--green-accent);
+            font-weight: 800;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .package-button {
+            background: linear-gradient(135deg, var(--purple-accent) 0%, var(--blue-accent) 100%);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .package-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .package-card.highlight .package-button {
+            background: linear-gradient(135deg, var(--green-accent) 0%, var(--blue-accent) 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .package-card.highlight .package-button:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== COMO FUNCIONA ===== */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-bottom: 5px solid var(--green-accent);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            color: var(--white);
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 27, 109, 0.3);
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .step-description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 100%);
+            color: var(--white);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-tagline {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .footer-contact {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact a {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--gradient-start);
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer-contact a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .footer-credit {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 1.8rem;
+            }
+
+            .header-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .package-card.highlight {
+                transform: scale(1);
+            }
+
+            .packages-container,
+            .marketplaces-grid,
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .about-content {
+                padding: 1.5rem;
+            }
+
+            .package-card {
+                padding: 1.5rem;
+            }
+
+            .marketplace-card {
+                border-radius: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <div class="logo">📦 Do Lixo ao Lucro</div>
+            <h1 class="header-title">Do Lixo ao Lucro – Renda Extra no <span class="highlight">Japão</span> Sem Ilusão</h1>
+            <p class="header-subtitle">Ainda trabalho na fábrica. Aprenda a vender no Mercari/Yahoo! Furima do zero e reinvista devagar.</p>
+            <a href="https://wa.me/819038652303?text=Oi%20Celso!%20Quero%20saber%20mais%20sobre%20Do%20Lixo%20ao%20Lucro" class="cta-button">
+                💬 Saiba mais no WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- MARKETPLACES -->
+    <section id="marketplaces">
+        <h2 class="section-title">Venda em Mercari e Yahoo! Furima</h2>
+        <div class="marketplaces-grid">
+            <!-- MERCARI -->
+            <div class="marketplace-card">
+                <div class="marketplace-header mercari-header">
+                    <div class="marketplace-icon-large">🛍️</div>
+                    <div class="marketplace-name">Mercari</div>
+                    <div class="marketplace-tagline">Maior marketplace de segunda mão</div>
+                </div>
+                <div class="marketplace-content">
+                    <p class="marketplace-description">
+                        A maior plataforma de vendas de segunda mão do Japão. Perfeita para começar com itens do dia a dia.
+                    </p>
+                    <ul class="marketplace-features">
+                        <li>Fácil de usar</li>
+                        <li>Muitos compradores ativos</li>
+                        <li>Comissão: 10%</li>
+                        <li>Ideal para iniciantes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- YAHOO FURIMA -->
+            <div class="marketplace-card">
+                <div class="marketplace-header furima-header">
+                    <div class="marketplace-icon-large">🏪</div>
+                    <div class="marketplace-name">Yahoo! Furima</div>
+                    <div class="marketplace-tagline">Leilões e vendas diretas</div>
+                </div>
+                <div class="marketplace-content">
+                    <p class="marketplace-description">
+                        Plataforma de leilões e vendas diretas. Ótima para itens especiais e colecionáveis.
+                    </p>
+                    <ul class="marketplace-features">
+                        <li>Sistema de leilão</li>
+                        <li>Preços mais altos</li>
+                        <li>Comissão: 8,8%</li>
+                        <li>Público premium</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <h2 class="section-title">Sobre</h2>
+        <div class="about-content">
+            <p>
+                Sou <strong>Celso Aoki</strong> – acordo cedo, bato ponto, volto cansado. Criei esse método porque sei como é: salário que mal sobra, tudo caro, investir parece impossível.
+            </p>
+            <p>
+                Hoje tenho renda extra crescendo sem mexer no essencial da família. Sem mágica. Só o que funciona na prática.
+            </p>
+            <p>
+                Esse programa é para quem está na mesma situação: trabalhando na fábrica, querendo ganhar mais, mas sem ilusão de ficar rico rápido.
+            </p>
+        </div>
+    </section>
+
+    <!-- PACOTES -->
+    <section id="pacotes">
+        <h2 class="section-title">Pacotes</h2>
+        <div class="packages-container">
+            <!-- BÁSICO -->
+            <div class="package-card">
+                <div class="package-name">Básico</div>
+                <div class="package-price">¥3.000</div>
+                <div class="package-duration">1 mês de acesso</div>
+                <ul class="package-features">
+                    <li>Do zero ao anúncio</li>
+                    <li>Abrir conta Mercari</li>
+                    <li>Tirar fotos certas</li>
+                    <li>Horários de venda</li>
+                    <li>Relistagem estratégica</li>
+                    <li>Parecer japonês</li>
+                    <li>Scripts de resposta</li>
+                    <li>Acesso ao grupo</li>
+                </ul>
+                <a href="https://wa.me/819038652303?text=Oi%20Celso!%20Quero%20o%20pacote%20B%C3%A1sico%20-%20%C2%A53.000" class="package-button">Quero Básico</a>
+            </div>
+
+            <!-- COMPLETO (DESTAQUE) -->
+            <div class="package-card highlight">
+                <div class="package-badge">⭐ MAIS POPULAR</div>
+                <div class="package-name">Completo</div>
+                <div class="package-price">¥4.000</div>
+                <div class="package-duration">3 meses de acesso</div>
+                <ul class="package-features">
+                    <li>Tudo do Básico</li>
+                    <li>Acompanhamento pessoal</li>
+                    <li><strong>Assistente Mercari</strong></li>
+                    <li>Manda foto → gera título</li>
+                    <li>Descrição em Keigo</li>
+                    <li>Sugestão de preço</li>
+                    <li>Scripts prontos</li>
+                    <li><strong>Garantia:</strong> Devolvo ¥2.000 se não vender em 90 dias</li>
+                </ul>
+                <a href="https://wa.me/819038652303?text=Oi%20Celso!%20Quero%20o%20pacote%20Completo%20-%20%C2%A54.000" class="package-button">Quero Completo</a>
+            </div>
+
+            <!-- AVANÇADO -->
+            <div class="package-card">
+                <div class="package-name">Avançado</div>
+                <div class="package-price">¥6.000</div>
+                <div class="package-duration">6 meses de acesso</div>
+                <ul class="package-features">
+                    <li>Tudo do Completo</li>
+                    <li>Investimentos inteligentes</li>
+                    <li>Reinvestir lucro em ETFs</li>
+                    <li>Bitcoin sem tirar salário</li>
+                    <li>Exemplo: ¥1.300/mês</li>
+                    <li>Assistente vitalício</li>
+                    <li>Acompanhamento 6 meses</li>
+                    <li>Comunidade exclusiva</li>
+                </ul>
+                <a href="https://wa.me/819038652303?text=Oi%20Celso!%20Quero%20o%20pacote%20Avan%C3%A7ado%20-%20%C2%A56.000" class="package-button">Quero Avançado</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona">
+        <h2 class="section-title">Como Funciona</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-title">Escolha e Pague</div>
+                <div class="step-description">
+                    Escolha seu pacote e pague por furikomi ou PayPay. Rápido e seguro.
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-title">Acesso WhatsApp</div>
+                <div class="step-description">
+                    Receba acesso individual no WhatsApp. Eu respondo suas dúvidas pessoalmente.
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-title">Comece ou Use Assistente</div>
+                <div class="step-description">
+                    Comece do zero ou use o Assistente para ganhar tempo. Você escolhe o ritmo.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-tagline">Só o que funciona na prática. Celso Aoki – ainda na linha de produção.</p>
+            <div class="footer-contact">
+                <a href="https://wa.me/819038652303?text=Oi%20Celso!%20Quero%20saber%20mais%20sobre%20Do%20Lixo%20ao%20Lucro">
+                    💬 Contato no WhatsApp
+                </a>
+            </div>
+            <div class="footer-credit">
+                <p>© 2026 Do Lixo ao Lucro. Mentoria Investir do Zero por Celso Aoki.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
